@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Task Management</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>TaskFlow</h1>
+
+    <p>Your tasks. Your progress. Your productivity.</p>
+
+    <div class="welcome">
+        <h2>Organize Your Work</h2>
+        <p>Manage your daily tasks efficiently.</p>
+
+        <a href="{{ url_for('login') }}">
+            <button>Login</button>
+        </a>
+
+        <a href="{{ url_for('register') }}">
+            <button>Create Account</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
