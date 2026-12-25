@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task - TaskFlow</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>TaskFlow</h1>
+    <h2>Edit Task</h2>
+
+    <form method="POST">
+
+        <label>Task Title</label>
+        <input type="text" name="title"
+               value="{{ task['title'] }}" required>
+
+        <label>Description</label>
+        <textarea name="description">{{ task['description'] or '' }}</textarea>
+
+        <label>Priority</label>
+        <select name="priority">
+            <option value="Low"
+                {% if task['priority'] == 'Low' %}selected{% endif %}>Low</option>
+
+            <option value="Medium"
+                {% if task['priority'] == 'Medium' %}selected{% endif %}>Medium</option>
+
+            <option value="High"
+                {% if task['priority'] == 'High' %}selected{% endif %}>High</option>
+        </select>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Pending"
+                {% if task['status'] == 'Pending' %}selected{% endif %}>Pending</option>
+
+            <option value="In Progress"
+                {% if task['status'] == 'In Progress' %}selected{% endif %}>In Progress</option>
+
+            <option value="Completed"
+                {% if task['status'] == 'Completed' %}selected{% endif %}>Completed</option>
+        </select>
+
+        <label>Due Date</label>
+        <input type="date" name="due_date"
+               value="{{ task['due_date'] or '' }}">
+
+        <button type="submit">Update Task</button>
+    </form>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>
