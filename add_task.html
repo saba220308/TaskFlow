@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Task - TaskFlow</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>TaskFlow</h1>
+    <h2>Create New Task</h2>
+
+    <form method="POST">
+
+        <label>Task Title</label>
+        <input type="text" name="title"
+               placeholder="Enter task title" required>
+
+        <label>Description</label>
+        <textarea name="description"
+                  placeholder="Describe your task"></textarea>
+
+        <label>Priority</label>
+        <select name="priority">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+        </select>
+
+        <label>Status</label>
+        <select name="status">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+        </select>
+
+        <label>Due Date</label>
+        <input type="date" name="due_date">
+
+        <button type="submit">Save Task</button>
+    </form>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>
